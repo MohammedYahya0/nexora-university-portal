@@ -1,0 +1,61 @@
+# =============================================================================
+# supabase/config.toml — إعداد Supabase CLI لمشروع «بوابتي الجامعية».
+# ملاحظة: لم يُشغَّل عبر `supabase start` بعد (Supabase CLI/Docker غير مثبّتين).
+#          هذه إعدادات أولية موسومة «غير مُتحقَّق منها».
+# المرجع: https://supabase.com/docs/guides/local-development/cli/config
+# =============================================================================
+
+project_id = "university-portal"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "storage", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 15
+
+[db.pooler]
+enabled = false
+port = 54329
+pool_mode = "transaction"
+default_pool_size = 20
+max_client_conn = 100
+
+[realtime]
+enabled = true
+
+[studio]
+enabled = true
+port = 54323
+
+[inbucket]
+enabled = true
+port = 54324
+
+[storage]
+enabled = true
+file_size_limit = "50MiB"
+
+[auth]
+enabled = true
+site_url = "http://127.0.0.1:3000"
+additional_redirect_urls = ["http://127.0.0.1:3000", "http://localhost:3000"]
+jwt_expiry = 3600
+enable_signup = true
+enable_confirmations = false
+
+[auth.email]
+enable_signup = true
+double_confirm_changes = true
+enable_confirmations = false
+
+[auth.external]
+# لا مزوّدون خارجيون في هذه المرحلة (البريد/كلمة المرور فقط).
+
+[analytics]
+enabled = false
